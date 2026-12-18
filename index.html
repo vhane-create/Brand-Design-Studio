@@ -1,75 +1,275 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brand Design Studio | Vannetta Haney</title><style>
-*{box-sizing:border-box}body{margin:0;color:#231637;background:#fff9ed;font:16px/1.5 Arial,sans-serif}header,main,footer{width:min(1240px,92%);margin:auto}header,nav,.row,.palette,.tabs,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{padding:19px 0;border-bottom:2px solid}header strong{font-size:19px;letter-spacing:-.7px}header strong:before{content:'✺';font-size:32px;color:#ff325e;vertical-align:middle;margin-right:9px}nav{gap:20px;font-size:14px;font-weight:bold}a{color:inherit;text-underline-offset:4px}nav a{text-decoration:none}nav a:hover,nav a:first-child{color:#6226df;text-decoration:underline}
-.hero{display:grid;grid-template-columns:40% 1fr;gap:5%;margin:42px 0 64px;align-items:center}.label,label,.bar,footer{font:bold 12px/1.5 monospace;text-transform:uppercase;letter-spacing:1px}.label{color:#6426bd}
-h1{font:1000 clamp(56px,6.5vw,94px)/.9 Arial,sans-serif;letter-spacing:-.075em;margin:16px 0}h1 i{font:italic 1.07em/.9 Georgia;color:#7027de;letter-spacing:-.08em}h1 b{color:#ff4160}p{max-width:72ch}.intro{font-size:17px;margin:18px 0 24px}
-button,input,select{font:inherit;color:inherit;min-width:0}button,select,input[type=text]{background:#fffdf7;border:1px solid #b1a9b8;border-radius:12px;padding:10px 13px;font-size:14px;font-weight:600}button,select,input[type=range]{cursor:pointer}button:hover{border-color:#7027de;transform:translateY(-2px)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fc5800;outline-offset:3px}button[aria-pressed=true]{background:#28163e;color:white;border-color:#28163e}.tabs{margin:7px 0 16px}.tabs button{flex:1}.tabs button:before{content:'✳';margin-right:5px;color:#ff5079}.tabs button:nth-child(2):before{content:'ϟ';color:#9572ff}.tabs button:nth-child(3):before{content:'◒';color:#ff7c27}
-.row{margin:6px 0 15px}.row input[type=text]{flex:1;width:100px}.palette{margin:7px 0 16px}.palette button{padding:4px;border-radius:50%;background:var(--sw);width:36px;height:36px;border:3px solid #fff9ed;box-shadow:0 0 0 1px #998da5}.palette [aria-pressed=true]{box-shadow:0 0 0 2px #241139}.palette output{font-size:13px;font-weight:bold;margin-left:5px}.row input[type=range]{flex:1;accent-color:#7027de}.row button{flex:auto;padding:9px 10px}.stage{background:#291445;color:#fff9ed;padding:15px;border-radius:23px;box-shadow:8px 9px #ff638b;min-width:0}.bar{padding:3px 5px 13px}.bar span:first-child{color:#d8ff65}canvas{display:block;width:100%;border-radius:12px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.stage .row{margin:14px 0 0}.stage button{border:0;color:#25143b;background:#f8ebff;padding:13px}.stage #save{background:#dcff65}.stage small{display:block;text-align:center;margin-top:12px;color:#ead9ff}.stage output{overflow-wrap:anywhere}
-h2{font-size:clamp(32px,4vw,55px);line-height:1;letter-spacing:-.055em;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:15px;margin:25px 0 50px}.card{padding:23px;border-radius:16px;background:#e7dcff}.card:nth-child(2){background:#ffdbdf}.card:nth-child(3){background:#ddf5b5}.card p{font-size:15px}h3{font-size:23px;line-height:1.1;letter-spacing:-.035em}footer{padding:40px 0}details{padding-top:5px}summary{cursor:pointer;font-weight:bold}
-@media(max-width:850px){.hero{grid-template-columns:1fr;gap:15px;margin-top:22px}.stage{grid-row:2;box-shadow:4px 5px #ff638b;padding:10px}nav{gap:13px;font-size:12px}.intro{margin:10px 0 14px;font-size:15px}h1{font-size:clamp(34px,9vw,65px)}h1 br{display:none}.tabs{gap:5px}.tabs button{padding:10px 4px;font-size:12px}.row{gap:5px}.row button{font-size:12px}header{padding:9px 0}.bar{font-size:10px}.palette{gap:7px}}
-</style></head><body><header><strong>Vannetta Haney / Design Studio</strong><nav><a href="index.html">Brand identities</a><a href="ui.html">UI / UX</a><a href="3d.html">3D imaging</a><a href="process.html">Methods</a></nav></header>
-<main><section class="hero"><div><div class="label">Creative playground &nbsp; / &nbsp; 01</div><h1>Brand <br><i>design</i> studio<b>.</b></h1><p class="intro">Make a poster for a fictional brand or try your own name. Drag the artwork to frame your design.</p>
-<label>Choose a direction</label><div class="tabs"><button data-brand="0">AUREL</button><button data-brand="1">VOLTERRA</button><button data-brand="2">FORME</button></div>
-<label for="word">Brand name</label><div class="row"><input id="word" type="text" maxlength="24" value="AUREL"><select aria-label="Typeface" id="type"><option value="Georgia">Serif</option><option value="Arial">Bold</option><option value="monospace">Mono</option></select></div>
-<label>Color palette</label><div class="palette" id="pals"></div>
-<div class="row"><label for="scale">Art size</label><input id="scale" type="range" min="55" max="170" value="100"><output id="pct">100%</output></div>
-<div class="row"><button id="align">Align left</button><button id="contrast">High contrast</button><button id="compact">Compact</button></div></div>
-<div class="stage"><div class="bar"><span>● Live preview</span><output id="info"></output></div><canvas width="1440" height="1200" id="art" tabindex="0" aria-label="Poster. Drag or use arrow keys to move the artwork."></canvas><div class="row"><button id="mix">✦ Shuffle</button><button id="reset">Reset</button><button id="save">Download PNG ↓</button></div><small id="status" role="status">Drag the art or use the arrow keys to move it.</small></div></section>
-<section id="case-studies" style="margin:48px 0;border-top:1px solid #465b70;padding-top:30px"><div class="label">Selected case studies / Brief · Role · Deliverables · Results</div><h2>Design decisions in context</h2><p>Real business and personal projects are labeled separately from fictional portfolio studies. Outcomes are limited to what can be documented.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brand Design Studio — Vannetta Haney</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e19;color:#f9f7ff;font:16px/1.5 Arial,sans-serif;--hot:#e1ff58;--mut:#c6bfd5}header,nav,.flex,.split,.toolbar,.tabs{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.split{justify-content:space-between}header,main>section,main>h2,main>.grid,footer{width:min(92%,1380px);margin:auto}header{padding:20px 0}nav{gap:24px}a{color:inherit;text-underline-offset:5px}nav a,header a,.btn{text-decoration:none;font-weight:bold;font-size:14px}nav a:hover,.card a:hover{color:var(--hot)}.logo{font:bold 20px Arial;letter-spacing:-1px}.logo b{font-size:28px;color:var(--hot);vertical-align:middle}button,.btn,select,input{font:600 14px Arial;color:inherit;border:1px solid #514c60;border-radius:12px;background:#262334;padding:12px 15px}button,.btn,select{cursor:pointer}button:hover,.btn:hover{border-color:white;transform:translateY(-1px)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #ff82c8;outline-offset:3px}.primary,button[aria-pressed=true]{background:var(--hot);color:#171426;border-color:transparent}.primary{padding:16px 23px;border-radius:40px;font-weight:800}.hero{overflow:hidden;border-radius:28px;background:linear-gradient(125deg,#221534,#160d26);position:relative;isolation:isolate;display:grid;grid-template-columns:42% 58%;align-items:center}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 6% 92%,#622a75,transparent 52%);z-index:-1}.copy{padding:48px 0 48px 9%;position:relative;z-index:1}.label,small,.num{font:bold 11px/1.5 monospace;text-transform:uppercase;letter-spacing:1.6px;color:var(--mut)}.num{color:var(--hot)}h1,h2,h3,p{margin:0}h1{font:900 clamp(64px,7.6vw,118px)/.88 Arial;letter-spacing:-.085em;margin:24px 0}h1 i,h2 i{font-family:Georgia,serif;font-weight:400;letter-spacing:-.07em;color:#ff93de}p{max-width:68ch;color:var(--mut);margin:14px 0 22px}.copy p{max-width:340px;font-size:17px}.show{position:relative;align-self:stretch;min-height:535px}#run{position:absolute;width:108%;height:100%;left:-8%;mask-image:linear-gradient(90deg,transparent,#000 17%)}.toolbar{position:absolute;bottom:18px;left:0;right:0;justify-content:center;gap:7px}.toolbar button{background:#140e26dd;color:white;font-size:13px;border-radius:40px}.toolbar button[aria-pressed=true]{color:var(--hot);border-color:var(--hot)}.tabs{margin:20px auto;display:grid;grid-template-columns:repeat(3,1fr)}.tabs button{padding:22px;text-align:left;border-radius:18px;background:linear-gradient(110deg,#174838,#392d16);color:#fff;font-size:22px;letter-spacing:1px}.tabs button:nth-child(2){background:linear-gradient(125deg,#5316c3,#193064)}.tabs button:nth-child(3){background:linear-gradient(120deg,#9d2546,#6a3520)}.tabs button[aria-pressed=true]{outline:2px solid var(--hot);outline-offset:3px}.tabs small{display:block;margin-top:6px;color:#fff;letter-spacing:1px}h2,main>h2{font:bold clamp(34px,4vw,62px)/1.06 Arial;letter-spacing:-.055em;margin-top:64px;margin-bottom:22px}h3{font-size:24px;line-height:1.15;letter-spacing:-.035em;margin-top:12px}.desk{display:grid;grid-template-columns:340px 1fr;gap:18px}.card,.panel{background:#1c1929;border:1px solid #363146;border-radius:22px;padding:24px;min-width:0}.panel label,.field{display:block;color:#dad3ef;font-weight:600;font-size:13px;margin:15px 0 6px}.panel input:not([type=color]),.panel select{width:100%;min-width:0}.panel input[type=range]{padding:0;accent-color:var(--hot)}.panel input[type=color]{width:100%;height:46px;padding:3px;cursor:pointer}.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.flex>*{flex:auto}.panel button{padding:11px;font-size:13px}.preview{align-self:start;position:sticky;top:12px}.preview .flex{gap:6px}.surface{background:radial-gradient(#484255,#100f19);margin:16px 0;border-radius:14px;padding:18px;display:grid;place-items:center;overflow:hidden}#art{width:100%;max-height:66vh;object-fit:contain;display:block;touch-action:none;cursor:grab}#art:active{cursor:grabbing}.hint{font-size:13px;color:var(--mut);margin:10px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card p{font-size:15px}.card .label{color:#ef9ccc}#case-studies{margin-top:60px;border-top:1px solid #39324b}.score{background:#282138;border-radius:12px;padding:14px;margin:14px 0}.score strong{color:var(--hot)}footer{margin-top:56px;padding:32px 0;border-top:1px solid #494259;color:#beb7d0;font-size:14px}details{margin-top:15px}summary{cursor:pointer;color:var(--hot);font-weight:bold}#work{scroll-margin:15px}
+@media(max-width:900px){.desk{grid-template-columns:275px 1fr}.panel{padding:16px}.grid{grid-template-columns:1fr}.copy{padding:25px 0 25px 7%}.show{min-height:450px}.tabs button{font-size:17px;padding:14px}.toolbar button{padding:10px}.toolbar{gap:4px}}
+@media(max-width:740px){header{gap:14px}nav{gap:16px}nav a{font-size:13px}.hero,.desk{display:flex;flex-direction:column;align-items:stretch}.copy{padding:26px 20px 12px}.copy p{font-size:15px;margin:12px 0 16px}h1{font-size:clamp(46px,11vw,76px);margin:14px 0}h1 br{display:none}.show{min-height:0;height:min(94vw,480px)}#run{width:100%;left:0;mask-image:linear-gradient(transparent,black 10%)}.toolbar{bottom:8px}.toolbar button{font-size:12px;padding:10px}.tabs{gap:7px}.tabs button{font-size:clamp(11px,3vw,16px);padding:15px 5px;letter-spacing:0;text-align:center}.tabs small{font-size:9px;letter-spacing:0}.preview{position:static;width:100%;order:-1}.surface{padding:8px}.primary{padding:14px 17px}h2,main>h2{margin-top:38px}#art{max-height:52vh}input,select{font-size:16px}}
+</style></head>
+<body><header><a class="logo" href="index.html"><b>✳</b> Vannetta Haney</a><nav><a href="#work">Create</a><a href="#case-studies">Portfolio</a><a href="ui.html">UI / UX</a><a href="3d.html">3D</a><a href="process.html">Methods ↗</a></nav></header>
+<main><section class="hero" id="stage"><div class="copy"><span class="num">✦　Interactive fashion lab</span><h1>Brand <br><i>Design</i> <br>Studio</h1><p>Pick a look. Design your mark. See your colors walk the runway.</p><button class="primary" id="enter">Walk the runway　→</button><p><a href="#gallery">Skip to gallery ↓</a></p></div>
+<div class="show"><canvas id="run" aria-label="Animated fashion illustration with three models walking a spotlit runway"></canvas><div class="toolbar"><button id="play">Pause</button><button id="lights" aria-pressed="true">Lights</button><button id="look">POV walk</button><button id="full">Expand</button></div></div></section>
+<section id="gallery"><div class="split"><h2>Pick your <i>world.</i></h2><div><button id="prev" aria-label="Previous slide">←</button> <button id="next" aria-label="Next slide">→</button></div></div><div id="slides"></div><div class="dots" id="dots"></div></section><section class="tabs" aria-label="Brand direction"><button data-brand="0">AUREL<small>01　Botanical spa</small></button><button data-brand="1">VOLTERRA<small>02　Technology</small></button><button data-brand="2">FORME<small>03　Fashion</small></button></section>
+<section id="work"><h2>Make it <i>yours.</i></h2><div class="desk">
+<div class="panel"><div class="split"><span class="num">01 / Identity</span><button id="reset">Reset</button></div>
+<label for="brand">Direction</label><select id="brand"><option>AUREL</option><option selected>VOLTERRA</option><option>FORME</option></select>
+<label for="word">Brand name</label><input id="word" maxlength="24" value="VOLTERRA">
+<label for="line">Tagline</label><input id="line" maxlength="44">
+<div class="flex"><div><label for="type">Type</label><select id="type"><option>Arial</option><option>Georgia</option><option>monospace</option></select></div><div><label for="icon">Logo</label><select id="icon"><option>Bloom</option><option>Orbit</option><option>Facet</option><option>Initial</option></select></div></div>
+<label for="size">Letter size</label><input type="range" id="size" min="45" max="145" value="100">
+<label for="scale">Logo size</label><input type="range" id="scale" min="40" max="165" value="100">
+<div class="flex"><button id="align">Align left</button><button id="compact">Compact</button></div>
+<div class="swatches"><label>Base<input type="color" id="base"></label><label>Accent<input type="color" id="accent"></label><label>Ink<input type="color" id="ink"></label></div>
+<small id="hex"></small><div class="flex"><button id="generate">New palette</button><button id="contrast">Auto contrast</button></div><br><div class="flex"><button id="mix">✦ Shuffle</button><a class="btn" href="#stage">See runway ↑</a><a class="btn" href="#preview">Preview ↑</a></div></div>
+<div class="panel preview" id="preview"><div class="flex" id="modes"></div>
+<div class="surface"><canvas id="art" width="1200" height="1000" tabindex="0" aria-label="Design preview. Drag or use arrow keys to position the logo or rotate the package."></canvas></div>
+<div id="hint" class="hint"></div><div id="compareBox"><label for="compare">Before / after · reveal original from left</label><input type="range" id="compare" value="0" min="0" max="100"></div>
+<div class="flex"><button id="save" class="primary">Download PNG ↓</button><button id="kit">Brand kit .zip ↓</button><button id="spin">Rotate package</button></div>
+<div class="score"><strong id="rating"></strong><div class="hint" id="why"></div></div><div id="status" class="hint" role="status"></div></div></div></section>
+<style>
+.hero.walk{display:block;position:fixed;inset:0;border-radius:0;width:100%;height:100dvh;z-index:99}.walk .copy{display:none}.walk .show{height:100%;min-height:0}.walk #run{width:100%;left:0;mask-image:none}.walk .toolbar{bottom:max(25px,env(safe-area-inset-bottom))}.walk .toolbar button{padding:13px 16px}.walk #full{background:var(--hot);color:#131126}
+#gallery{scroll-margin:12px}#slides{position:relative;overflow:hidden;border-radius:25px}#slides a{display:block;color:inherit;text-decoration:none;padding:clamp(25px,5vw,72px);position:relative;isolation:isolate}#slides canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}#slides h3{font-size:clamp(34px,7vw,100px);letter-spacing:-.065em;max-width:80%;margin:20px 0}#slides p{color:inherit;margin-bottom:30px;max-width:55%}#slides span{display:inline-block;border:1px solid;border-radius:40px;padding:10px 18px;font-weight:bold}.dots{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.dots button{border-left:6px solid var(--stripe);flex:1;white-space:nowrap}.dots button[aria-pressed=true]{background:white;color:#100e19}.copy p:last-child{margin:18px 0 0;font-size:14px}#spin[hidden]{display:none}@media(max-width:550px){.walk .toolbar button{padding:10px}.dots button{font-size:12px;padding:10px}#slides h3{max-width:100%}#slides p{max-width:75%}}
+</style>
+<section id="case-studies" ><div class="label">Selected case studies / Brief · Role · Deliverables · Results</div><h2>Design decisions in context</h2><p>Real business and personal projects are labeled separately from fictional portfolio studies. Outcomes are limited to what can be documented.</p>
 <div class="grid">
 <article class="card"><div class="label">Real business / Beautiunlimited Salon & Spa LLC</div><h3>Storefront identity & service presentation</h3><a href="https://vhane-create.github.io/BeautiUnlimited-Business-Operations-2026/">Explore BeautiUnlimited 2026 ↗</a><p><b>Brief:</b> Present a recognizable salon-and-spa identity to people passing the storefront and display examples of hair services.</p><p><b>My role:</b> Business owner overseeing how the salon is represented and how services are presented. Specific fabrication or graphic-design credits have not been independently established.</p><p><b>Deliverables:</b> An installed black-and-gold storefront identity with a floral profile graphic and a window display of hairstyle photographs, documented in a storefront photograph.</p><p><b>Results:</b> The branding was installed and visible at the operating business. Customer conversion or revenue impact has not been measured here.</p></article>
 <article class="card"><div class="label">Personal project / ARIA</div><h3>3D character identity & continuity</h3><p><b>Brief:</b> Develop a recognizable portfolio guide whose appearance stays consistent across scenes and presentations.</p><p><b>My role:</b> Project direction, visual-reference selection, Blender/3D experimentation and visual review.</p><p><b>Deliverables:</b> Approved character reference, prototype scene concepts and visual-quality criteria.</p><p><b>Results:</b> A consistent approved reference and a public prototype presentation; ongoing work on scene and motion consistency.</p></article>
 <article class="card"><div class="label">Fictional design studies / AUREL · VOLTERRA · FORME</div><h3>Brand identities across audiences</h3><p><b>Brief:</b> Explore contrasting visual languages for wellness, immersive technology and editorial products.</p><p><b>My role:</b> Portfolio concept direction and evaluation of identity treatments.</p><p><b>Deliverables:</b> Three fictional logo directions, palettes, visual rationales and an interactive identity preview.</p><p><b>Results:</b> Three distinct, publicly viewable concepts with working brand and layout controls; no client or commercial performance claimed.</p></article>
-</div><p>Supporting evidence: the Beautiunlimited storefront photograph was supplied by the business owner for this case study. The photo is not yet embedded on this site.</p></section><h2>Design rationale</h2><div class="grid"><div class="card"><div class="label">01 / AUREL</div><h3>Botanical Spa</h3><p>Evergreen, gold and soft editorial styling. A calm premium identity for wellness packaging, service menus and booking experiences.</p></div><div class="card"><div class="label">02 / VOLTERRA</div><h3>Immersive Technology</h3><p>Electric violet and cyan with geometric energy. A flexible fictional identity for digital products and immersive experiences.</p></div><div class="card"><div class="label">03 / FORME</div><h3>Objects & Spaces</h3><p>Warm neutrals, terracotta and structured type. An editorial identity for objects, interiors and product storytelling.</p></div></div><section><h2>How the designs are evaluated</h2><p>Each concept can be reviewed for brief adherence, palette consistency, typography legibility, visual hierarchy, layout flexibility and contrast. The interactive treatments demonstrate how a design system responds to changes without losing its identity.</p><a href="ui.html">Explore UI design →</a> · <a href="3d.html">Explore 3D imaging →</a> · <a href="process.html">See the design process →</a></section></main><footer>Vannetta Haney · Brand Design Studio · Fictional portfolio concepts</footer>
+</div><p>Supporting evidence: the Beautiunlimited storefront photograph was supplied by the business owner for this case study. The photo is not yet embedded on this site.</p></section><h2>Design rationale</h2><div class="grid"><div class="card"><div class="label">01 / AUREL</div><h3>Botanical Spa</h3><p>Evergreen, gold and soft editorial styling. A calm premium identity for wellness packaging, service menus and booking experiences.</p></div><div class="card"><div class="label">02 / VOLTERRA</div><h3>Immersive Technology</h3><p>Electric violet and cyan with geometric energy. A flexible fictional identity for digital products and immersive experiences.</p></div><div class="card"><div class="label">03 / FORME</div><h3>Fashion & Objects</h3><p>Warm neutrals, terracotta and structured type. An editorial identity for objects, interiors and product storytelling.</p></div></div><section><h2>How the designs are evaluated</h2><p>Each concept can be reviewed for brief adherence, palette consistency, typography legibility, visual hierarchy, layout flexibility and contrast. The interactive treatments demonstrate how a design system responds to changes without losing its identity.</p><a href="ui.html">Explore UI design →</a> · <a href="3d.html">Explore 3D imaging →</a> · <a href="process.html">See the design process →</a></section></main><footer>Vannetta Haney · Brand Design Studio · Fictional portfolio concepts</footer>
 <script>
-const $=id=>document.getElementById(id),a=$('art'),c=a.getContext('2d'),brands=['AUREL','VOLTERRA','FORME'],sub=['BOTANICAL SPA','IMMERSIVE TECHNOLOGY','OBJECTS & SPACES'],pal=[
-['Tropic','#072e35','#136052','#f6ff9d','#ff906c','#ff4887','#fff6d8'],
-['Ultraviolet','#13082f','#4417b3','#56f5ff','#986eff','#ff48b4','#fffaff'],
-['Paprika','#451529','#a63226','#ffeac2','#ffb950','#ff665a','#fff7cb'],
-['Lagoon','#052156','#06558d','#88ffcf','#00ccff','#c7a3ff','#ffffff'],
-['Candy','#490e51','#b91b73','#fcff87','#ffb4ea','#fe614d','#ffffff']];
-let b=0,k=0,left=false,high=false,small=false,x=0,y=0,angle=0;
-const sw=pal.map(([name,bg,m,l,n,r],i)=>{let el=document.createElement('button');el.title=name;el.setAttribute('aria-label',name);el.style.setProperty('--sw','linear-gradient(125deg,'+m+' 32%,'+l+' 33% 65%,'+r+' 66%)');el.onclick=()=>{k=i;high=false;draw()};$('pals').append(el);return el});
-const cap=document.createElement('output');$('pals').append(cap);
-function grad(x,y,X,Y,...colors){let g=c.createLinearGradient(x,y,X,Y);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
-const TAU=2*Math.PI;
-function bloom(X,Y,R,turn,colors,count){
- c.save();c.translate(X,Y);c.rotate(turn);
- for(let j=0;j<count;j++){c.rotate(TAU/count);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-R*.37,-R*.22,-R*.16,-R*.84,R*.12,-R);c.bezierCurveTo(R*.32,-R*.65,R*.21,-R*.27,0,0);c.fillStyle=grad(-R*.15,0,R*.18,-R,...colors);c.fill();c.strokeStyle='#ffffff44';c.lineWidth=1.3;c.stroke()}
- c.beginPath();c.arc(0,0,R*.085,0,TAU);c.fillStyle=colors[2];c.fill();c.restore()
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],tau=2*Math.PI,clamp=(n,l,h)=>Math.max(l,Math.min(h,n)),sin=Math.sin,cos=Math.cos,mod=(x,n)=>((x%n)+n)%n
+const dirs=[['AUREL','Botanical spa','#103f34','#edc782','#fff8e6',1],['VOLTERRA','Immersive technology','#341096','#27efff','#ffffff',0],['FORME','Fashion atelier','#860c39','#ff9473','#fff0d6',1]]
+let b=1,mode=0,x=0,y=0,left=false,compact=false,angle=.4,spin=false,light=true,walk=false,elapsed=0,clock=0,slide=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+const get=id=>$(id).value,choose=(el,v)=>el.setAttribute('aria-pressed',v),run=$('run'),r=run.getContext('2d'),art=$('art'),c=art.getContext('2d')
+function grad(t,x,y,X,Y,...colors){let g=t.createLinearGradient(x,y,X,Y);colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));return g}
+function shape(t,col,...pts){t.fillStyle=col;t.beginPath();for(let i=0;i<pts.length;i+=2)t.lineTo(pts[i],pts[i+1]);t.closePath();t.fill()}
+function oval(t,col,x,y,w,h,rot=0){t.fillStyle=col;t.beginPath();t.ellipse(x,y,w,h,rot,0,tau);t.fill()}
+function line(t,col,size,...pts){t.strokeStyle=col;t.lineWidth=size;t.beginPath();for(let i=0;i<pts.length;i+=2)t.lineTo(pts[i],pts[i+1]);t.stroke()}
+function box(t,col,x,y,w,h){t.fillStyle=col;t.fillRect(x,y,w,h)}
+function txt(t,ink,font,str,x,y,max,align='center'){t.font=font;t.fillStyle=ink;t.textAlign=align;t.fillText(str,x,y,max)}
+function model(X,Y,s,step,i,back=false){
+r.save();r.translate(X,Y);r.scale(s,s);r.lineCap='round'
+let skin=['#b86b50','#704034','#e2a882'][i],color=[get('accent'),'#ff418f','#ffbd46'][i],hip=sin(step)*3,lift=-Math.abs(cos(step))*2
+oval(r,'#0501149c',0,0,36,7)
+for(let j of [-1,1]){
+let stride=j*cos(step),bend=Math.max(0,j*sin(step)),foot=j*4+stride*4,ky=-56-bend*5,fy=-5+stride*5-bend*9
+line(r,'#21172c',10,hip+j*10,-115,j*7+hip,ky);line(r,skin,7,j*7+hip,ky,foot,fy);line(r,'#151024',6,foot,fy,foot+j*4,fy+4);line(r,color,1.5,foot-2,fy-5,foot+3,fy-5)
 }
+r.translate(hip,lift)
+let fabric=grad(r,-29,0,32,0,'#130f2a',color,'#fff6ef',color,'#230c37')
+for(let j of [-1,1]){
+let swing=j*cos(step),a=j*(25+sin(step)*2),w=j*(26+sin(step)*4)
+line(r,skin,7,j*20,-177,a,-145+swing*4,w,-116+swing*10)
+line(r,color,2,a,-132+swing*6,w,-123+swing*8)
+oval(r,skin,w,-112+swing*10,3,7)
+}
+box(r,skin,-6,-204,12,27)
+shape(r,fabric,-24,-182,-7,-187,0,-173,7,-187,24,-182,13,-143,20,-120,-21,-120,-13,-143)
+let hem=[-73,-99,-42][i],flow=sin(step+.6)*7
+shape(r,fabric,-14,-145,14,-145,33+flow,hem-9,flow,hem,-33+flow,hem-2)
+for(let k=-2;k<=2;k++)line(r,'#1c10364d',1.8,k*5,-140,k*12+flow,hem-9)
+line(r,'#171024',5,-13,-145,13,-145);oval(r,'#ffe1a5',0,-145,3,3)
+if(i===1){shape(r,'#18102a',-29,-186,-6,-186,-14,-144,-27,-113,-19,-155);shape(r,'#241431',29,-186,6,-186,14,-144,27,-113,19,-155)}
+if(i===2)shape(r,color,-33,-185,34,-185,13,-168,-7,-173)
+const hair=i===2?'#522437':'#160f21'
+oval(r,hair,0,-209,14,18)
+if(i===1)for(let k=0;k<11;k++)oval(r,hair,13*cos(tau*k/11),-214+14*sin(tau*k/11),9,9)
+if(!back){
+oval(r,skin,0,-206,10,14);oval(r,hair,-3,-218,11,6,-.3)
+line(r,'#181124',3,-10,-208,10,-208);for(let j of [-1,1])oval(r,'#191427',j*5,-207,4,3)
+line(r,'#b41b47',1.8,-2,-198,2,-198)
+}else if(i!==1)oval(r,hair,2+flow*.35,-193,10,25,-.07)
+if(i===0)oval(r,hair,0,-228,10,9)
+for(let j of [-1,1])oval(r,'#ffd990',j*11,-199,1.5,4)
+r.restore()
+}
+function stage(){
+let W=run.width,H=run.height,U=Math.min(W,H),t=clock,progress=walk?Math.min(1,elapsed/12):0,forward=walk?Math.max(0,elapsed-1.2):0,accent=get('accent'),base=get('base')
+r.save();r.translate(W/2,H*(walk?.43:.48));let sway=walk?sin(forward*4.8)*U*.009:0
+r.translate(-sway,walk?sin(forward*9.6)*U*.004:0)
+box(r,grad(r,0,-H*.55,0,H*.6,'#070512',base,'#100728','#060214'),-W,-H,W*2,H*2)
+for(let i=0;i<5;i++){
+let a=(.13+i*.055)*U*(1+progress*.48)
+r.strokeStyle=i%2?'#ffffff57':accent+'74';r.lineWidth=U*.003;r.beginPath();r.arc(0,0,a,Math.PI,tau);r.stroke()
+}
+txt(r,'#ffffffce','900 '+U*.09+'px Arial',get('word').toUpperCase(),0,-U*.078,U*.7)
+for(let j of [-1,1]){
+shape(r,'#090615',j*U*.12,0,j*W,0,j*W,H,j*U*.7,H)
+for(let k=0;k<90;k++){
+let a=(k*41%93)/93,d=(k*19%31)/31,xx=j*(U*.13+a*W*.42),yy=a*U*.34-d*U*.068
+oval(r,'#0a0715',xx,yy,U*(.005+a*.014),U*(.009+a*.021))
+if(k%3===0)oval(r,'#ffdeed',xx,yy+6,1.4,1.4)
+}}
+let edge=U*.12,wide=walk?Math.max(W*.58,U*.55):U*.51
+shape(r,grad(r,0,0,0,H*.58,accent,base,'#110f27','#090719'),-edge,0,edge,0,wide,H*.6,-wide,H*.6)
+for(let k=0;k<16;k++){let z=mod(k/16+forward*.25,1)**2,xx=edge+z*(wide-edge);line(r,'#ffffff40',1+z*2,-xx,z*H*.6,xx,z*H*.6)}
+for(let j of [-1,1]){
+line(r,accent,U*.009,j*edge,0,j*wide,H*.6)
+line(r,'white',U*.002,j*edge,0,j*wide,H*.6)
+for(let k=0;k<10;k++){
+let z=mod(k/10+forward*.25,1)**2
+oval(r,'white',j*(edge+z*(wide-edge)),z*H*.6,U*(.003+.008*z),U*(.002+.004*z))
+}}
+if(walk)for(let i=0;i<4;i++){
+let z=mod(i/4+forward*.128,1),radius=U*(.18+z*z*1.16)
+r.globalAlpha=Math.min(1,z*8,(1-z)*10)
+for(let j of [-1,1]){
+let X=j*radius
+line(r,'#20152c',U*.022,X,-radius*.94,X,(radius-U*.12)*H*.6/(wide-edge))
+line(r,accent,U*.004,X,-radius*.94,X,(radius-U*.12)*H*.6/(wide-edge))
+for(let k=0;k<6;k++)oval(r,'#fffbe5',X,radius*(-.86+k*.15),radius*.011,radius*.011)}
+line(r,'#ff9ccd',U*.006,-radius,-radius*.94,radius,-radius*.94)
+r.globalAlpha=1}
+if(light){
+r.globalCompositeOperation='screen'
+for(let k=0;k<6;k++){
+let xx=(k-2.5)*W*.175,yy=-H*(.36+.026*(k%2)),end=U*.49*sin(t*1.32+k*2.2),ey=H*(.1+.21*(k%3)/2),col=['#f441c1',accent,'#ffc78e'][k%3]
+shape(r,grad(r,xx,yy,end,ey,col+'c1',col+'35',col+'08'),xx-4,yy,xx+4,yy,end+.12*U,ey,end-.12*U,ey)
+oval(r,col+'4a',end,ey,.12*U,.018*U)
+r.shadowColor=col;r.shadowBlur=22;oval(r,'white',xx,yy,U*.014,U*.009);r.shadowBlur=0
+}
+for(let k=0;k<80;k++)oval(r,'#fff6',(sin(k*75)*.5)*W,mod(k*11+t*9,H*.6)-H*.45,1.5,1.5)
+r.globalCompositeOperation='source-over'}
+if(walk){
+let h=Math.min(U*1.1,H*(.56+.03*sin(t))),step=forward*4.8
+model(U*.08,H*(.11+progress*.11),Math.min(U*.36,H*.36)/235,step+1,2,true)
+model(-U*.245,H*.47,h/235,step,0,true)
+for(let j of [-1,1]){
+let a=j*U*.23+sin(step)*U*.03;line(r,'#151126',U*.085,a,H*.67,a-j*U*.065,H*(.51+j*.05*sin(step)));oval(r,'#b77759',a-j*U*.065,H*(.50+j*.05*sin(step)),U*.026,U*.048,j*.33)}
+}else{
+let people=[0,1,2].map(i=>({i,z:mod(t/12+i/3+.69,1)})).sort((a,b)=>a.z-b.z)
+for(let {i,z} of people){let depth=.5-.5*cos(Math.PI*z),hh=U*(.235+depth*.575)
+r.globalAlpha=clamp(Math.min(z,1-z)*12,0,1);model((i===0?0:i===1?1:-1)*U*(.105+.205*depth),U*(.018+.392*depth),hh/235,t*5+i,i)}
+r.globalAlpha=1}
+let width=walk?.52*(1-clamp(elapsed/1.8,0,1))**2+.027:.095
+for(let j of [-1,1]){r.save();r.scale(j,1)
+for(let i=0;i<17;i++){
+let d=width*W*(1-i/17),aa=W*.51-d,bb=width*W/17+2
+shape(r,grad(r,aa,0,aa+bb,0,'#340012','#b20a29','#fa2546','#700015','#2d0012'),aa,-H,aa+bb,-H,aa+bb,H,aa,H)}
+r.restore()}
+r.restore()
+}
+const worlds=[['FORME','Fashion • Build a collection poster','#970035','#ffad68',2,0],['AUREL','Beauty • Spin a cosmetics box','#103b32','#ffda8c',0,2],['VOLTERRA','Technology • Design a digital ad','#4109b8','#4afaff',1,3],['Monogram','Business • Shape your signature','#163581','#ff89d7',1,1],['Mobile','UI design • Try a phone layout','#672d9b','#ecfe67',2,4],['Desktop','Web design • Build a landing page','#a31b08','#ffc365',0,5],['3D gallery','Explore imaging projects','#092f55','#32ccee','3d.html'],['UI / UX','Explore interface studies','#92236c','#ffd787','ui.html'],['Process','See the design methods','#324623','#c7ff54','process.html']]
+function mark(t,x,y,s,k,color,letter='V'){
+t.save();t.translate(x,y);t.scale(s,s);t.strokeStyle=color;t.lineWidth=.044
+if(k===3)txt(t,color,'italic bold 2px Georgia',letter,0,.64,1.9)
+else for(let i=0;i<[10,5,8][k];i++){
+t.rotate(tau/[10,5,8][k]);t.beginPath()
+if(k===0)t.ellipse(0,-.46,.235,.53,0,0,tau)
+if(k===1)t.ellipse(0,0,.32,1,0,0,tau)
+if(k===2){t.moveTo(-.12,-.1);t.lineTo(.32,-.86);t.lineTo(.09,-.98);t.closePath()}
+t.stroke()}
+t.restore()}
+function gallery(n){
+slide=mod(n,worlds.length);let [name,desc,color,bright,id,m]=worlds[slide],a=document.createElement('a')
+a.href=typeof id==='string'?id:'#work';a.style.background=color
+a.innerHTML='<canvas width="1400" height="440"></canvas><b>0'+(slide+1)+'　 /　 09</b><h3>'+name+'</h3><p>'+desc+'</p><span>Open '+name+'　↗</span>'
+if(typeof id==='number')a.onclick=()=>{setBrand(id);setMode(m);if(m===1){$('icon').selectedIndex=3;draw()}}
+$('slides').replaceChildren(a);let t=a.querySelector('canvas').getContext('2d')
+box(t,grad(t,0,0,1400,440,color,color,bright),0,0,1400,440)
+for(let i=0;i<4;i++)mark(t,1080+i*24,215,255-i*16,slide%3,i===3?'#fff':color+'a0')
+all('#dots button').forEach((btn,k)=>choose(btn,k===slide))}
+function btns(id,arr,fn){arr.forEach((str,i)=>{let el=document.createElement('button');el.textContent=str;el.onclick=()=>fn(i);$(id).append(el)})}
+btns('dots',worlds.map(s=>s[0]),gallery);all('#dots button').forEach((el,i)=>el.style.setProperty('--stripe',worlds[i][3]))
+$('prev').onclick=()=>gallery(slide-1);$('next').onclick=()=>gallery(slide+1);gallery(0)
+let touchX;$('slides').ontouchstart=e=>touchX=e.touches[0].clientX;$('slides').ontouchend=e=>{let d=touchX-e.changedTouches[0].clientX;if(Math.abs(d)>50){e.preventDefault();gallery(slide+Math.sign(d))}}
+const modes=['Poster','Logo','3D box','Ad','Mobile','Desktop']
+function setMode(n){mode=n;spin=false;$('compare').value=0;all('#modes button').forEach((el,i)=>choose(el,i===n));$('spin').hidden=n!==2;$('hint').textContent=n===2?'Drag to rotate the box or use the arrow keys.':'Drag the mark or use the arrow keys to position it.';draw()}
+btns('modes',modes,setMode)
+function settings(orig=false){
+let [word,tag,bg,ac,ink,font]=dirs[b]
+return orig?{word,tag,bg,ac,ink,font:$('type').options[font].value,k:b,scale:1,size:1,x:0,y:0,left:false,compact:false}:{word:get('word').trim()||word,tag:get('line'),bg:get('base'),ac:get('accent'),ink:get('ink'),font:get('type'),k:$('icon').selectedIndex,scale:get('scale')/100,size:get('size')/100,x,y,left,compact}}
+function setBrand(i){
+b=i;let [word,tag,bg,ac,ink,font]=dirs[b]
+$('brand').selectedIndex=i;$('icon').selectedIndex=i;$('type').selectedIndex=font
+Object.entries({word,line:tag,base:bg,accent:ac,ink,size:100,scale:100,compare:0}).forEach(([k,v])=>$(k).value=v)
+x=y=0;left=compact=spin=false;angle=.4;all('[data-brand]').forEach((el,n)=>choose(el,n===i));draw()}
+function package3d(t,o){
+let {bg,ac,ink,word,font,k,tag}=o
+box(t,grad(t,0,0,0,1000,'#17122d',bg,'#0c0b17'),0,0,1200,1000)
+oval(t,'#0005',600,854,345,45)
+let points=[[-235,-130],[235,-130],[235,130],[-235,130]].map(([X,Z])=>[600+X*cos(angle)-Z*sin(angle),183+.32*(X*sin(angle)+Z*cos(angle))])
+shape(t,ac,...points.flat());for(let i=0;i<4;i++){
+let [X,Y]=points[i],[u,v]=points[(i+1)%4];if(u-X<.1)continue
+t.save();t.transform((u-X)/470,(v-Y)/470,0,1,X,Y)
+box(t,bg,0,0,470,625);box(t,grad(t,0,0,470,0,'#0005','#fff2','#0003'),0,0,470,625)
+if(i%2===0){
+mark(t,235,208,95*o.scale,k,ac,word[0]);txt(t,ink,'bold '+60*o.size+'px '+font,word,235,453,414);txt(t,ink,'25px '+font,tag,235,516,396)
+}else{for(let j=0;j<7;j++)line(t,ac,5,63,104+j*19,360-j%3*45,104+j*19);txt(t,ink,'bold 44px '+font,word,225,345,352);for(let j=0;j<40;j++)box(t,ink,63+j*6,475,1+j%4,65)}
+box(t,ac,0,596,470,16);t.restore()}}
+function paint(t,m,o){
+let {bg,ac,ink,word,tag,k,font,left,scale,size,compact}=o
+box(t,bg,0,0,1200,1000)
+if(m===2)return package3d(t,o)
+if(m===1){mark(t,600+o.x,389+o.y,201*scale,k,ac,word[0]);txt(t,ink,'bold '+106*size+'px '+font,word,left?85:600,859,1020,left?'left':'center');return}
+let phone=m===4,web=m===5,ad=m===3
+if(web||phone){
+box(t,'#181423',0,0,1200,1000)
+let w=phone?490:1150,h=phone?966:735
+t.save();t.translate((1200-w)/2,(1000-h)/2);t.beginPath();t.roundRect(0,0,w,h,phone?45:18);t.clip();box(t,bg,0,0,w,h)
+box(t,'#0003',0,0,w,85);txt(t,ink,'bold 26px '+font,word,42,55,w*.55,'left')
+for(let j=0;j<3;j++)line(t,ink,3,w-70,32+9*j,w-35,32+9*j)
+mark(t,w*(phone?.5:.74)+o.x*.25,h*(phone?.36:.53)+o.y*.4,(phone?115:153)*scale,k,ac,word[0])
+txt(t,ink,'bold '+(phone?58:75)*size+'px '+font,word,43,h*(phone?.72:.49),phone?400:510,'left')
+txt(t,ink,'27px '+font,tag,43,h*(phone?.78:.59),phone?400:500,'left')
+box(t,ac,43,h*(phone?.84:.71),195,60);txt(t,auto(ac),'bold 22px Arial','Discover  →',140,h*(phone?.84:.71)+38,180);t.restore();return}
+if(ad){box(t,ac,0,0,1200,90);txt(t,auto(ac),'bold 30px monospace','THE NEW EDIT     ✦     '+word+'     ✦     THE NEW EDIT',600,57,1100)}
+else{txt(t,ink,'bold 23px monospace','N° 0'+(b+1)+'    /    '+dirs[b][1].toUpperCase(),72,82,850,'left');line(t,ink,2,72,114,1128,114)}
+mark(t,600+o.x,(compact?400:430)+o.y,215*scale,k,ac,word[0])
+txt(t,ink,'bold '+159*size+'px '+font,word,left?68:600,compact?787:850,1070,left?'left':'center')
+txt(t,ink,'36px '+font,tag.toUpperCase(),left?75:600,compact?842:930,ad?740:1040,left?'left':'center')
+if(ad){box(t,ac,915,871,224,83);txt(t,auto(ac),'bold 28px Arial','Explore ↗',1027,923,186)}}
+function lum(col){return col.slice(1).match(/../g).reduce((s,v,i)=>{let f=parseInt(v,16)/255;return s+[.2126,.7152,.0722][i]*(f<.04045?f/12.92:((f+.055)/1.055)**2.4)},0)}
+function auto(bg){return lum(bg)>.179?'#000000':'#ffffff'}
+function ratio(a,b){let u=lum(a)+.05,v=lum(b)+.05;return Math.max(u/v,v/u)}
 function draw(){
- const [name,d,m,l,n,r,t]=pal[k],H=small?800:1200,W=1440;a.height=H;
- c.fillStyle=grad(0,0,W,H,d,m,d);c.fillRect(0,0,W,H);
- c.save();c.translate(W*(.5+x),H*(.5+y));c.scale($('scale').value/100,$('scale').value/100);c.rotate(angle);
- if(!b){
- bloom(490,-H*.43,610,.4,[d,r,n,l],15);bloom(-560,H*.45,635,2,[m,l,n,r],17);bloom(-650,-H*.6,300,1,[d,m,l],12);bloom(670,H*.52,340,3,[m,r,n],11)
- }else if(b===1){
- for(let j=0;j<64;j++){c.rotate(.035);c.strokeStyle=grad(-530,-420,580,420,l,n,r,l);c.lineWidth=3+j/13;c.beginPath();let R=340+j*10;c.ellipse(0,0,R*1.48,R*.76,0,0,TAU);c.stroke()}
- }else{
- for(let i=0;i<8;i++){c.save();c.rotate(i*TAU/8);c.translate(0,-H*.59);c.rotate(.5);c.fillStyle=grad(-280,0,260,0,i%2?r:l,n,m);c.fillRect(-240,-300,480,510);c.fillStyle=d;c.beginPath();c.arc(0,120,128,0,TAU);c.fill();c.restore()}
- }
- c.restore();c.fillStyle=high?'#000c':grad(0,H*.13,0,H*.87,d+'00',d+'bc',d+'cc',d+'00');c.fillRect(0,0,W,H);
- let X=left?88:720,Y=H/2,word=$('word').value.trim()||brands[b],font=$('type').value;
- c.textAlign=left?'left':'center';c.textBaseline='middle';c.fillStyle=high?'white':t;c.shadowColor='#0008';c.shadowBlur=16;
- let size=small?193:238;
- const setFont=()=>c.font=(font=='Arial'?'900 ':'400 ')+size+'px '+font;
- setFont();size*=Math.min(1,1250/Math.max(1,c.measureText(word).width));setFont();c.fillText(word,X,Y+5);
- c.font='bold 30px Arial';c.fillText(sub[b].split('').join(' '),X,Y+(small?132:165));c.font='90px Georgia';c.fillText(['✳','ϟ','◒'][b],X,Y-(small?140:180));
- c.shadowBlur=0;c.strokeStyle='#ffffff80';c.lineWidth=2;c.strokeRect(38,38,W-76,H-76);
- $('pct').textContent=$('scale').value+'%';cap.textContent=name;$('info').textContent=brands[b]+' / '+W+' × '+H;
- $('align').textContent=left?'Center':'Align left';$('compact').textContent=small?'Full size':'Compact';$('contrast').setAttribute('aria-pressed',high);
- sw.forEach((el,i)=>el.setAttribute('aria-pressed',i===k));document.querySelectorAll('[data-brand]').forEach((el,i)=>el.setAttribute('aria-pressed',i===b));
- $('status').textContent='Drag the art or use the arrow keys to move it.'
-}
-function choose(i){b=k=i;left=high=small=false;x=y=angle=0;$('scale').value=100;$('word').value=brands[i];$('type').selectedIndex=i;draw()}
-document.querySelectorAll('[data-brand]').forEach((el,i)=>el.onclick=()=>choose(i));
-for(let id of ['word','scale','type'])$(id).oninput=draw;
-$('align').onclick=()=>{left=!left;draw()};$('compact').onclick=()=>{small=!small;draw()};$('contrast').onclick=()=>{high=!high;draw()};
-$('reset').onclick=()=>choose(b);$('mix').onclick=()=>{k=(k+1+Math.floor(Math.random()*4))%5;angle=Math.random()*6;high=false;$('scale').value=80+Math.random()*60;draw()};
-$('save').onclick=()=>{let link=document.createElement('a');link.download=brands[b]+'-'+pal[k][0]+'.png';link.href=a.toDataURL('image/png');link.click();$('status').textContent='PNG prepared · '+a.width+' × '+a.height+' pixels'};
-let start;const limit=v=>Math.min(.55,Math.max(-.55,v));
-a.onpointerdown=e=>{a.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,x,y]};
-a.onpointermove=e=>{if(!start)return;x=limit(start[2]+(e.clientX-start[0])/a.clientWidth);y=limit(start[3]+(e.clientY-start[1])/a.clientHeight);draw()};
-a.onlostpointercapture=a.onpointerup=a.onpointercancel=()=>start=null;
-a.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();x=limit(x+(e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0)*.04);y=limit(y+(e.key=='ArrowDown'?1:e.key=='ArrowUp'?-1:0)*.04);draw()};choose(0)
+let o=settings(),n=get('compare')*12;paint(c,mode,o)
+if(n){c.save();c.beginPath();c.rect(0,0,n,1000);c.clip();paint(c,mode,settings(true));c.restore();line(c,'#fff',5,n,0,n,1000)}
+choose($('align'),left);choose($('compact'),compact);choose($('spin'),spin)
+$('hex').textContent=[o.bg,o.ac,o.ink].join(' · ').toUpperCase()
+let a=ratio(o.bg,o.ink),d=ratio(o.bg,o.ac),checks=[[a>=4.5,'Increase text contrast'],[d>=3,'Increase mark contrast'],[get('word').trim().length>0,'Enter a name'],[o.word.length*o.size<=16,'Reduce name size'],[o.tag.length>0&&o.tag.length<=34,'Use a short tagline']]
+let issues=checks.filter(q=>!q[0]);$('rating').textContent='Identity check　'+(100-20*issues.length)+'/100'
+$('why').textContent='Text '+a.toFixed(1)+':1 · Mark '+d.toFixed(1)+':1 · '+(issues.map(q=>q[1]).join(' · ')||'All five checks passed')+'. Each check is worth 20 points.'
+if(!playing&&run.width)stage()}
+all('.panel input,#icon,#type').forEach(el=>el.oninput=draw)
+$('brand').onchange=()=>setBrand($('brand').selectedIndex)
+all('[data-brand]').forEach((btn,i)=>btn.onclick=()=>{setBrand(i);gallery([1,2,0][i])})
+$('align').onclick=()=>{left=!left;draw()};$('compact').onclick=()=>{compact=!compact;draw()};$('reset').onclick=()=>setBrand(b)
+$('generate').onclick=()=>{let t=document.createElement('canvas').getContext('2d'),h=Math.random()*360;for(let [k,v] of [['base','hsl('+h+',72%,24%)'],['accent','hsl('+(h+145)+',96%,72%)']]){t.fillStyle=v;$(k).value=t.fillStyle}$('ink').value=auto(get('base'));draw()}
+$('mix').onclick=()=>{$('icon').selectedIndex=Math.floor(Math.random()*4);$('type').selectedIndex=Math.floor(Math.random()*3);$('scale').value=75+Math.random()*50;$('generate').click()}
+$('contrast').onclick=()=>{$('ink').value=auto(get('base'));draw()};$('spin').onclick=()=>{spin=!spin;draw()}
+let drag
+art.onpointerdown=e=>{drag=[e.clientX,e.clientY];art.setPointerCapture(e.pointerId);spin=false}
+function move(dx,dy){if(mode===2)angle+=dx*.006;else{x=clamp(x+dx,-340,340);y=clamp(y+dy,-215,215)}draw()}
+art.onpointermove=e=>{if(!drag)return;let f=1000/Math.min(art.clientHeight,art.clientWidth/1.2);move((e.clientX-drag[0])*f,(e.clientY-drag[1])*f);drag=[e.clientX,e.clientY]}
+art.onlostpointercapture=art.onpointercancel=art.onpointerup=()=>drag=null
+art.onkeydown=e=>{let delta={ArrowUp:[0,-12],ArrowDown:[0,12],ArrowLeft:[-12,0],ArrowRight:[12,0]}[e.key];if(delta){e.preventDefault();move(...delta)}}
+function exportCanvas(m){let a=document.createElement('canvas');a.width=1200;a.height=1000;paint(a.getContext('2d'),m,settings());return a}
+function download(blob,file){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);$('status').textContent=file+' prepared with your current design.'}
+$('save').onclick=()=>exportCanvas(mode).toBlob(blob=>download(blob,modes[mode]+'.png'))
+function zip(files){
+let parts=[],dirs=[],pos=0,len=0
+function header(...nums){let bytes=[];for(let [n,k] of nums)for(let i=0;i<k;i++)bytes.push(n>>>(8*i)&255);return new Uint8Array(bytes)}
+for(let [name,data] of files){
+let key=new TextEncoder().encode(name),crc=-1;for(let v of data){crc^=v;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}crc^=-1
+let fields=[[20,2],[0,2],[0,2],[0,2],[33,2],[crc,4],[data.length,4],[data.length,4],[key.length,2],[0,2]]
+let local=header([0x04034b50,4],...fields),dir=header([0x02014b50,4],[20,2],...fields,[0,2],[0,2],[0,2],[0,4],[pos,4])
+parts.push(local,key,data);dirs.push(dir,key);pos+=local.length+key.length+data.length;len+=dir.length+key.length}
+return new Blob([...parts,...dirs,header([0x06054b50,4],[0,4],[files.length,2],[files.length,2],[len,4],[pos,4],[0,2])],{type:'application/zip'})}
+$('kit').onclick=async()=>{let files=[['Brand.json',new TextEncoder().encode(JSON.stringify({...settings(),logo:get('icon'),angle},null,2))]]
+let renders=modes.map((_,i)=>exportCanvas(i))
+for(let [i,a] of renders.entries()){let blob=await new Promise(done=>a.toBlob(done));files.push([modes[i]+'.png',new Uint8Array(await blob.arrayBuffer())])}
+download(zip(files),'Brand-Studio.zip')}
+function play(v){playing=v;$('play').textContent=playing?'Pause':'Play'}
+function launch(){walk=true;elapsed=0;$('stage').classList.add('walk');document.body.style.overflow='hidden';$('look').textContent='Audience';$('full').textContent='Gallery →';play(true);$('full').focus();resize()}
+function leave(galleryMode){walk=false;$('stage').classList.remove('walk');document.body.style.overflow='';$('look').textContent='POV walk';$('full').textContent='Expand';resize();if(galleryMode){$('gallery').scrollIntoView();$('slides').firstChild.focus({preventScroll:true})}else $('enter').focus()}
+$('enter').onclick=launch;$('full').onclick=()=>walk?leave(true):launch();$('look').onclick=()=>walk?leave(false):launch()
+$('play').onclick=()=>play(!playing);$('lights').onclick=()=>{light=!light;choose($('lights'),light);stage()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&walk)leave(false)})
+function resize(){let f=Math.min(devicePixelRatio,1.5);run.width=Math.round(run.clientWidth*f);run.height=Math.round(run.clientHeight*f);stage()}
+setBrand(1);setMode(0);play(playing);resize();new ResizeObserver(resize).observe(run)
+let last=0;function tick(now){
+requestAnimationFrame(tick);if(now-last<30)return
+let dt=Math.min(.09,(now-last)/1000);last=now
+if(playing&&!document.hidden&&(walk||run.getBoundingClientRect().bottom>0)){clock+=dt;if(walk){elapsed+=dt;if(elapsed>=12){leave(true);return}}stage()}
+if(spin&&mode===2&&art.getBoundingClientRect().bottom>0){angle+=dt;draw()}}
+requestAnimationFrame(tick)
 </script></body></html>
